@@ -56,5 +56,5 @@ for category,name in sections:
    content+='</div>'
   content+=f'<div class="gallery-bottom"><a class="text-link" href="work.html#{category}">← Back to {name}</a></div></div></section></main>'
   lightbox='<dialog class="gallery-viewer" aria-label="Image viewer"><div class="gallery-viewer-bar"><span id="gallery-position" aria-live="polite"></span><button type="button" data-gallery-close>Close ×</button></div><img data-gallery-full alt=""><div class="gallery-viewer-nav"><button type="button" data-gallery-prev aria-label="Previous image">← Previous</button><button type="button" data-gallery-next aria-label="Next image">Next →</button></div></dialog>' if group['images'] else ''
-  (ROOT/page_name(group)).write_text(pagehead.replace('<script src="app.js" defer></script>','<script src="app.js" defer></script><script src="gallery.js" defer></script>')+content+foot+lightbox+'</body></html>')
+  (ROOT/page_name(group)).write_text(re.sub(r'(<script src="app\.js(?:\?[^"]*)?" defer></script>)', r'\1<script src="gallery.js?v=20261207-1" defer></script>', pagehead)+content+foot+lightbox+'</body></html>')
 print('Rendered Work and',sum(len(v) for v in data['categories'].values()),'project/collection pages.')
