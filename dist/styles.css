@@ -324,3 +324,38 @@ body:has(.home-category-grid) .service-row{grid-template-columns:1fr 1fr 40px}
 .instant-photo-image{aspect-ratio:4/3;overflow:hidden;background:#171713}
 .home-about .instant-photo-image img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
 @media(max-width:760px){.filmstrip-section .home-about .instant-photo{width:calc(100% - 20px);margin:10px;padding:12px;padding-bottom:42px;rotate:-2deg}.instant-photo-image{aspect-ratio:1}.home-about .instant-photo-image img{object-position:50% 65%}}
+
+/* Readable, authentic biography on the About page. */
+.biography-layout{display:grid;grid-template-columns:minmax(180px,.65fr) minmax(0,1.35fr);gap:clamp(40px,6vw,96px);align-items:start}
+.biography-copy{max-width:68ch}
+.biography-copy p{font-size:20px;line-height:1.8;letter-spacing:0;margin:0 0 1.5em}
+.biography-copy p:last-child{margin-bottom:0}
+@media(max-width:900px){.biography-layout{grid-template-columns:1fr;gap:28px}.biography-copy{max-width:68ch}}
+@media(max-width:760px){.biography-copy p{font-size:18px;line-height:1.8;margin-bottom:1.5em}.about-hero .portrait-caption{font-size:9px;line-height:1.6}}
+
+/* An illustrated biography: photographs stay alongside the story they tell. */
+.story-hero{padding-block:64px 72px}.story-hero h1{max-width:1050px;font-size:clamp(42px,5.5vw,80px);line-height:1.05;margin-bottom:24px}.story-role{font-size:18px;margin-bottom:40px;color:var(--cream,#faedd6)}
+.story-photo{margin:0;overflow:hidden;background:#171713;min-width:0}.story-photo img{display:block;width:100%;height:100%;object-fit:cover}.story-wide{aspect-ratio:2.7}.story-wide img{object-fit:contain}.story-sequence{display:grid;gap:clamp(64px,8vw,120px)}.story-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}.story-row .biography-copy{max-width:52ch}.story-sequence h2{font-size:clamp(30px,3.2vw,46px);line-height:1.14;margin-bottom:26px}.story-row .story-photo{aspect-ratio:4/5;max-height:680px}.story-seated img{object-position:50% 65%}.story-studio img{object-position:50% 60%}.story-editing img{object-position:50% 100%}.story-process>.biography-copy{max-width:65ch;margin-bottom:36px}.story-pair{display:grid;grid-template-columns:1fr 1fr;gap:28px}.story-pair .story-photo{aspect-ratio:4/5}.story-pair img{object-fit:contain}.story-closing{max-width:68ch;border-top:1px solid rgba(0,0,0,.2);padding-top:40px}.story-closing h2{font-size:30px}
+@media(max-width:900px){.story-row{gap:32px}.story-hero{padding-block:40px 48px}.story-role{font-size:16px}.story-sequence h2{font-size:32px}}
+@media(max-width:760px){.story-row{grid-template-columns:1fr;gap:28px}.story-reverse .biography-copy{order:2}.story-reverse .story-photo{order:1}.story-row .story-photo{max-height:540px}.story-pair{gap:14px}.story-hero h1{font-size:clamp(36px,8vw,56px)}.story-role{line-height:1.6;margin-bottom:26px}.story-wide{aspect-ratio:2.2}.story-wide img{object-fit:cover;object-position:65% 50%}.story-sequence{gap:64px}.story-process>.biography-copy{margin-bottom:28px}}
+
+/* Smaller instant-camera prints, matching the homepage paper and shadow. */
+.story-photo{width:calc(100% - 24px);padding:14px 14px 46px;background:#fff9ed;border:1px solid rgba(68,49,23,.14);border-radius:3px;overflow:visible;rotate:-1.8deg;box-shadow:0 16px 30px rgba(43,30,11,.16),0 3px 6px rgba(43,30,11,.12);justify-self:center;aspect-ratio:auto}
+.story-photo-image{aspect-ratio:4/5;overflow:hidden;background:#171713}.story-photo-image img{width:100%;height:100%}
+.story-hero .story-wide{width:76%;max-width:940px;margin:16px auto 12px;aspect-ratio:auto;padding-bottom:38px;rotate:-1deg}.story-wide .story-photo-image{aspect-ratio:2.7}
+.story-row .story-photo{width:80%;max-width:400px;max-height:none;aspect-ratio:auto}.story-reverse .story-photo{rotate:1.6deg}
+.story-pair{max-width:850px;margin-inline:auto;gap:40px;padding:10px 12px}.story-pair .story-photo{width:100%;max-width:350px;aspect-ratio:auto}.story-pair .story-photo:nth-child(2){rotate:1.8deg}
+@media(max-width:900px){.story-row .story-photo{width:88%}.story-photo{padding:12px 12px 38px}.story-hero .story-wide{width:84%}}
+@media(max-width:760px){.story-row .story-photo{width:80%;max-width:290px;max-height:none;margin-block:8px;rotate:-1deg}.story-reverse .story-photo{rotate:1deg}.story-hero .story-wide{width:90%;padding:9px 9px 28px}.story-wide .story-photo-image{aspect-ratio:2.7}.story-wide img{object-fit:contain}.story-pair{gap:20px;padding:6px 10px}.story-pair .story-photo{padding:8px 8px 26px;rotate:-1deg}.story-pair .story-photo:nth-child(2){rotate:1deg}.story-photo{box-shadow:0 9px 20px rgba(43,30,11,.14),0 2px 4px rgba(43,30,11,.1)}}
+
+/* Put the film and photography work first in a compact, browsable library. */
+.work-collections .work-page-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.work-page-grid .work-card-body{padding:16px}.work-page-grid .work-card-title{font-size:18px;line-height:1.3;margin-bottom:18px;overflow-wrap:anywhere}.work-page-grid .work-card-link{min-height:44px;padding-top:10px;gap:8px}.work-page-grid .work-card-link span{font-size:12px}.work-page-grid .work-card-link span:last-child{font-size:20px}.work-page-grid .video-cover-play{width:44px;height:44px;font-size:26px}
+.work-page-grid .project:focus-within{outline:2px solid var(--red);outline-offset:4px;box-shadow:0 8px 20px rgba(0,0,0,.1)}
+.work-category-nav a:hover,.work-category-nav a:focus-visible{background:#c31920;color:#fff9ed;border-color:#c31920}.work-category-nav a:focus-visible{outline:2px solid var(--black);outline-offset:3px}
+.work-collection{border-bottom:0}.work-film-divider{height:32px;width:100%;background:#171510 url('assets/film-perforations.svg') repeat-x center;background-size:auto 14px;border-block:1px solid #28231b;pointer-events:none}
+@media(hover:hover){.work-page-grid .project:hover{border-color:var(--red);box-shadow:0 8px 20px rgba(0,0,0,.1)}}
+@media(prefers-reduced-motion:no-preference){.work-page-grid .project{transition:transform .22s,box-shadow .22s,border-color .22s}.work-page-grid .project:hover,.work-page-grid .project:focus-within{transform:translateY(-4px)}}
+@media(max-width:1099px){.work-collections .work-page-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.filmstrip-section .home-about .instant-photo{width:calc(90% - 20px);justify-self:center;margin-inline:auto}}
+@media(max-width:760px){.work-collections .work-page-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.work-page-grid .work-card-body{padding:13px}.work-page-grid .work-card-title{font-size:17px}.work-film-divider{height:26px;background-size:auto 12px}.filmstrip-section .home-about .instant-photo{width:calc(90% - 20px);margin-inline:auto}}
+@media(max-width:420px){.work-page-grid .work-card-body{padding:10px}.work-page-grid .work-card-title{font-size:15px}.work-collections .work-page-grid{gap:12px}}

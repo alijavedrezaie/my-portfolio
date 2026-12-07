@@ -13,7 +13,7 @@ work=(ROOT/'work.html').read_text()
 head=work[:work.index('<main id="main">')]
 foot=work[work.index('<footer'):work.index('</footer>')+len('</footer>')]
 # The current-page marker belongs to Work on all of these pages.
-sections=[('graphic-design','Graphic Design'),('ui-ux','UI/UX Design'),('videos','Video'),('photography','Photo'),('web-projects','Web Projects')]
+sections=[('videos','Video'),('photography','Photo'),('graphic-design','Graphic Design'),('ui-ux','UI/UX Design'),('web-projects','Website Development')]
 def page_name(group):return 'project-'+group['id']+'.html'
 def card(group,category):
  title=group['displayTitle'];href=page_name(group)
@@ -27,6 +27,7 @@ def card(group,category):
 main='<main id="main"><section class="container page-hero"><h1>My work</h1></section><section class="cream work-collections"><div class="container"><nav class="work-category-nav" aria-label="Work categories">'+''.join(f'<a href="#{key}">{name}</a>' for key,name in sections)+'</nav>'
 for key,name in sections:
  groups=data['categories'][key]
+ if key != sections[0][0]: main+='<div class="work-film-divider" aria-hidden="true"></div>'
  main+=f'<section class="work-collection" id="{key}" aria-labelledby="{key}-heading"><div class="collection-heading"><h2 id="{key}-heading">{name}</h2></div><div class="work-grid work-page-grid">'+''.join(card(g,key) for g in groups)+'</div></section>'
 main+='</div></section></main>'
 (ROOT/'work.html').write_text(head+main+foot+'</body></html>')
