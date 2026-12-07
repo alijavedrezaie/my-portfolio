@@ -272,3 +272,90 @@ if (resumeLayout?.dataset.resumeFile) {
     resumeLayout.querySelector('[data-resume-actions]').hidden = false;
   }
 }
+
+
+// One measured journey from the header dot to the matching circle in the hero.
+const headerRecordingDot = document.querySelector('.brand-recording-dot');
+const heroRecordingDot = document.querySelector('.hero-logo .recording-core');
+if (headerRecordingDot && heroRecordingDot) {
+  const flightPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let flight, traveler, flightFinished = false;
+  function finishRecordingFlight() {
+    flightFinished = true;
+    flight?.cancel();
+    traveler?.remove();
+    document.documentElement.classList.remove('recording-flight', 'recording-departed');
+    window.removeEventListener('resize', finishRecordingFlight);
+    window.removeEventListener('scroll', finishRecordingFlight);
+  }
+  async function startRecordingFlight() {
+    if (flightPreference.matches || !Element.prototype.animate) return;
+    document.documentElement.classList.add('recording-flight');
+    window.addEventListener('resize', finishRecordingFlight, { passive: true });
+    window.addEventListener('scroll', finishRecordingFlight, { passive: true });
+    try {
+      // Let the hero's entrance finish before measuring its final on-screen position.
+      await document.fonts.ready;
+      const heroPanel = document.querySelector('.hero-art');
+      await Promise.all(heroPanel.getAnimations().map(animation => animation.finished.catch(() => {})));
+      if (flightFinished || flightPreference.matches) { finishRecordingFlight(); return; }
+      const source = headerRecordingDot.getBoundingClientRect();
+      const target = heroRecordingDot.getBoundingClientRect();
+      if (!source.width || !target.width || target.top >= innerHeight || source.bottom < 0) { finishRecordingFlight(); return; }
+      const start = { x: source.left + source.width / 2, y: source.top + source.height / 2 };
+      const end = { x: target.left + target.width / 2, y: target.top + target.height / 2 };
+      const size = target.width;
+      traveler = document.createElement('span');
+      traveler.className = 'recording-traveler';
+      traveler.setAttribute('aria-hidden', 'true');
+      traveler.style.width = traveler.style.height = `${size}px`;
+      const position = (x, y, scale) => `translate3d(${x - size / 2}px,${y - size / 2}px,0) scale(${scale})`;
+      const startScale = source.width / size;
+      traveler.style.transform = position(start.x, start.y, startScale);
+      document.body.append(traveler);
+      document.documentElement.classList.add('recording-departed');
+      flight = traveler.animate([
+        { transform: position(start.x, start.y, startScale), offset: 0 },
+        { transform: position(start.x + (end.x - start.x) * .48, start.y + (end.y - start.y) * .25, .55), offset: .48 },
+        { transform: position(end.x, end.y, 1), offset: 1 }
+      ], { duration: 1750, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
+      await flight.finished;
+      finishRecordingFlight();
+    } catch { finishRecordingFlight(); }
+  }
+  flightPreference.addEventListener('change', finishRecordingFlight);
+  startRecordingFlight();
+}
+
+
+// Brief, frame-wide iris capture before opening a photography collection.
+let photoCaptureInProgress = false;
+document.querySelectorAll('#photography .project a').forEach(link => {
+  link.addEventListener('click', async event => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate) return;
+    event.preventDefault();
+    if (photoCaptureInProgress) return;
+    photoCaptureInProgress = true;
+    const card = link.closest('.project');
+    const overlay = document.createElement('span');
+    overlay.className = 'photo-capture-overlay';
+    overlay.setAttribute('aria-hidden', 'true');
+    const maskId = `capture-${crypto.randomUUID()}`;
+    overlay.innerHTML = `<svg viewBox="0 0 100 100" preserveAspectRatio="none"><defs><mask id="${maskId}" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="white"/><circle class="capture-aperture" cx="50" cy="50" r="75" fill="black"/></mask></defs><rect width="100" height="100" fill="#000" mask="url(#${maskId})"/></svg>`;
+    card.append(overlay);
+    try {
+      const shutter = overlay.querySelector('.capture-aperture').animate([
+        { transform: 'scale(1)' },
+        { transform: 'scale(0)', offset: .43 },
+        { transform: 'scale(0)', offset: .55 },
+        { transform: 'scale(1)' }
+      ], { duration: 420, easing: 'ease-in-out', fill: 'forwards' });
+      await shutter.finished;
+    } catch { /* Navigation remains available if animation is interrupted. */ }
+    finally {
+      overlay.remove();
+      photoCaptureInProgress = false;
+      window.location.assign(link.href);
+    }
+  });
+});

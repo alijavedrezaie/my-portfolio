@@ -29,7 +29,7 @@ The contact form creates an email draft addressed to **alijavedrezaie@gmail.com*
 
 Run `npm run build` from the project folder (or `node build.mjs`). Upload the generated `dist/` directory to a static host. All fonts and visual assets are local. No analytics, external embeds or third-party trackers are included.
 
-This is a local project; it has not been published.
+Published with GitHub Pages at https://alijavedrezaie.github.io/my-portfolio/. The default branch serves the static website; run `npm run build` to refresh the matching `dist/` output before publishing updates.
 
 ## Verification
 
@@ -76,3 +76,20 @@ The Resume page is linked from all page headers and footers. No resume experienc
 - Export/import JSON plans with embedded images; export shot lists as CSV.
 - Print or save the plan as PDF using the browser print dialog.
 - Browser storage has limited capacity. If saving fails, the page prompts the visitor to export a copy. Export important work before clearing browser data.
+
+## Imported portfolio work
+
+The Work page now contains the accessible work from https://alijavedrezaie.myportfolio.com/work: 123 images, nine hosted videos, and the linked Just Green website. It is organized into 19 project/collection pages: three graphic-design collections, two UI/UX collections, five video collections, eight photography collections, and one web project.
+
+- `portfolio-data.json` records original titles, groupings, image source URLs, and hosted video URLs.
+- `assets/portfolio/` holds optimized local images and cover thumbnails.
+- `migration-originals/` preserves the 123 downloaded originals locally; it is excluded from the static build and Git.
+- `migration-sources/` holds snapshots of the four original category pages for provenance. These are source records, not runnable site pages.
+- `project-*.html` are the public project pages. Photos and designs can be enlarged with arrow-key navigation and Escape to close.
+- `gallery.js` handles image viewing and click-to-load Adobe/YouTube players. Videos remain hosted on their original services; the raw video files were not copied.
+- `scripts/render-portfolio.py` regenerates Work and project pages from the manifest. Update this generator for shared project-page structure; direct page changes are overwritten on regeneration.
+- `scripts/import-legacy-portfolio.py` extracts the saved source pages, and `scripts/optimize-portfolio.py` prepares web copies with macOS `sips`. Re-importing rebuilds the source manifest, so rerun optimization and rendering afterward.
+
+Existing college-project and academic-project labels are retained. No client roles or project descriptions were invented. The resume remains separate and still needs the actual PDF.
+
+Validation: all imported images downloaded successfully. The browser preview was checked for collection navigation, gallery open/next/Escape/focus return, and playback of the first Adobe video. Other hosted videos retain their original embed URLs; availability is controlled by their hosts.

@@ -1,0 +1,22 @@
+[
+  {
+    "category": "/graphic-design-1",
+    "url": "https://cdn.myportfolio.com/5f1e805d-7ffb-49b8-a9dc-df5732059a12/2c3c7055-6de7-47b9-8936-06c1790b88fa_rwc_0x688x7967x5975x1280.png?h=4f5e5f65efb6f537d8d7215469c45aff",
+    "file": "assets/portfolio/category-graphic-design.jpg"
+  },
+  {
+    "category": "/uxui-graphic-design",
+    "url": "https://cdn.myportfolio.com/5f1e805d-7ffb-49b8-a9dc-df5732059a12/e247e4cf-6114-4f67-b79c-f1f98d639c8d_rwc_0x760x7967x5975x1280.png?h=479c9d278b82ba0ba1c3db59935c8cb5",
+    "file": "assets/portfolio/category-ui-ux.jpg"
+  },
+  {
+    "category": "/video",
+    "url": "https://cdn.myportfolio.com/5f1e805d-7ffb-49b8-a9dc-df5732059a12/7ec579cc-69d6-4161-9a3f-83b7748a2acf_rwc_0x543x7967x5975x1280.png?h=1a17f0612fbd60e5d1382f4723bca3f4",
+    "file": "assets/portfolio/category-video.jpg"
+  },
+  {
+    "category": "/ottawa-photography-collection",
+    "url": "https://cdn.myportfolio.com/5f1e805d-7ffb-49b8-a9dc-df5732059a12/c1904062-99b8-4f1b-9e78-a8859ae4f862_rwc_0x651x7967x5975x1280.png?h=8f0aa8dc38c7c292ec843e7a3bf373de",
+    "file": "assets/portfolio/category-photo.jpg"
+  }
+]
